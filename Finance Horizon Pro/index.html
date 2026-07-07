@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Standard SEO -->
+    <title>Finance Horizon Pro</title>
+    <meta name="description" content="A premium customizable ledger application with history tracking, multi-currency support, editable data logs and advanced filtering.">
+    <meta name="keywords" content="finance horizon pro,student finance manager, personal expense tracker, currency dashboard, light dark ledger">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <main class="app-wrapper">
+        
+        <!-- Top Toolbar with Actions -->
+        <header class="top-bar">
+            <div class="left-actions">
+                <!-- Theme Toggle Switch (Dark / Light) -->
+                <button id="theme-toggle-btn" class="util-btn">🌓 Mode</button>
+            </div>
+            
+            <div class="right-actions">
+                <!-- Language Selector -->
+                <div class="selector-group">
+                    <label for="lang-select">🌐</label>
+                    <select id="lang-select">
+                        <option value="en" selected>English</option>
+                        <option value="bn">বাংলা</option>
+                    </select>
+                </div>
+                
+                <!-- Currency Selector -->
+                <div class="selector-group">
+                    <label for="currency-select">💱</label>
+                    <select id="currency-select">
+                        <option value="৳">BDT (৳)</option>
+                        <option value="$">USD ($)</option>
+                        <option value="€">EUR (€)</option>
+                        <option value="£">GBP (£)</option>
+                        <option value="₹">INR (₹)</option>
+                        <option value="¥">JPY (¥)</option>
+                        <option value="C$">CAD (C$)</option>
+                        <option value="A$">AUD (A$)</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Brand Hero Section -->
+        <section class="brand-hero">
+            <h1 id="txt-title">Finance Horizon Pro</h1>
+            <p id="txt-subtitle" class="subtitle">Track balances, timeline logs, and optimize cash flow smartly</p>
+        </section>
+
+        <!-- Set Monthly Budget Target -->
+        <section class="glass-card">
+            <div class="form-grid">
+                <div class="field">
+                    <input type="number" id="monthly-budget" placeholder="Total Monthly Budget">
+                </div>
+                <div class="field">
+                    <input type="number" id="days-in-month" placeholder="Days count" value="30">
+                </div>
+                <button id="set-budget-btn" class="action-btn">Set Budget</button>
+            </div>
+            
+            <div id="daily-limit-display" class="limit-box hidden">
+                <span id="txt-limit-msg">Your safe daily limit is:</span> 
+                <span class="highlight-val"><span class="curr-symbol">৳</span><span id="daily-allowance-val">0.00</span></span>
+            </div>
+        </section>
+
+        <!-- Log Expense Section (Enabled by Default now) -->
+        <section id="expense-section" class="glass-card">
+            <div class="form-grid layout-split">
+                <input type="text" id="expense-item" placeholder="What did you pay for?">
+                <input type="number" id="expense-amount" placeholder="Cost Amount">
+                <button id="add-expense-btn" class="action-btn">Log Expense</button>
+            </div>
+        </section>
+
+        <!-- Timeline Filters & Time Machine Slider -->
+        <section class="glass-card filter-controls">
+            <div class="filter-header">
+                <span id="txt-timeline-lbl" class="section-title-alt">Timeline History Filter</span>
+                <div class="radio-toggle-group">
+                    <label><input type="radio" name="view-filter" value="all" checked> <span id="txt-all-time">All Time</span></label>
+                    <label><input type="radio" name="view-filter" value="slider"> <span id="txt-by-month">By Month Slider</span></label>
+                </div>
+            </div>
+            
+            <!-- Sliding range controller to simulate monthly timeline data -->
+            <div id="slider-container" class="slider-box hidden">
+                <input type="range" id="month-slider" min="1" max="12" value="1">
+                <div class="slider-labels">
+                    <span id="txt-active-month-view">Showing Data: Month 1 (Current Active Dashboard)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Metrics and Table Logs Section -->
+        <section class="glass-card summary-wrapper">
+            
+            <div id="budget-status-alert" class="status-alert alert-neutral">
+                Configure your budget to activate full metrics.
+            </div>
+
+            <!-- Big Stat Widget showing current total spending -->
+            <div class="analytics-counter">
+                <h3 id="txt-total-spent-lbl">Total Spending</h3>
+                <p class="grand-total"><span class="curr-symbol">৳</span><span id="total-spent-display">0.00</span></p>
+            </div>
+
+            <!-- Table UI to display logs beautifully -->
+            <div class="table-container">
+                <div class="table-header-row">
+                    <h3 id="txt-records-title" style="font-size: 14px; color: var(--text-muted); font-weight: 700;">TRANSACTION LOGS</h3>
+                    <!-- Download/Save as PDF Button -->
+                    <button id="export-pdf-btn" class="pdf-btn">📄 Export PDF</button>
+                </div>
+                <table id="ledger-table">
+                    <thead>
+                        <tr>
+                            <th id="th-item">Item Name</th>
+                            <th id="th-cost">Cost Amount</th>
+                            <th id="th-timestamp">Date & Time</th>
+                            <th id="th-action">Modify</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Items will be injected here using JS -->
+                    </tbody>
+                </table>
+                <div id="table-empty-msg" class="empty-table-placeholder">
+                    Waiting for input logs to build your financial statement rows...
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Multi-language Brand Footer -->
+        <footer class="app-footer">
+            <p id="footer-desc">Finance Horizon Pro: A professional and advanced horizon for financial management.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<!--Github : @EnamulHasanbd-->

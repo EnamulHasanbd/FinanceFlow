@@ -1,0 +1,372 @@
+/* Styling resets & clean core layout definitions */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* GLOBAL LIGHT/DARK MASTER COLORS VARIABLE PALETTE */
+.dark-mode {
+    --bg-gradient: linear-gradient(135deg, #090d16 0%, #111126 100%);
+    --card-bg: rgba(22, 28, 45, 0.75);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --input-bg: rgba(10, 15, 30, 0.6);
+    --th-bg: #1e293b;
+    --hero-title-color: linear-gradient(to right, #59b4da, #7f8af0);
+}
+
+.light-mode {
+    --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(15, 23, 42, 0.08);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --input-bg: #ffffff;
+    --th-bg: #cbd5e1;
+    --hero-title-color: linear-gradient(to right, #0284c7, #6e6ac0);
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 30px 15px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* Toolbar Controls config header */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.util-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.right-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.selector-group {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.selector-group select {
+    background: transparent;
+    color: #94a3b8;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Hero Section with Unique Gradient Accent Styling */
+.brand-hero {
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 15px;
+    background: rgba(99, 102, 241, 0.05); /* Soft unique background fallback layer */
+    border-radius: 20px;
+}
+
+.brand-hero h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: var(--hero-title-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* Uniform Adaptive Cards Panels Modules */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.form-grid {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-grid input {
+    flex: 1;
+    min-width: 160px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-size: 15px;
+}
+
+.form-grid input:focus {
+    border-color: #6366f1;
+    outline: none;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #38356d 0%, #38374e 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Safe budget box report indicator */
+.limit-box {
+    margin-top: 20px;
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 4px solid #10b981;
+    padding: 14px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.highlight-val {
+    font-size: 18px;
+    font-weight: 700;
+    color: #10b981;
+}
+
+/* Filtering Mechanics Section layout rules */
+.filter-controls {
+    padding: 18px 24px;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-title-alt {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.radio-toggle-group {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-toggle-group label {
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.slider-box {
+    margin-top: 20px;
+    background: var(--input-bg);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.slider-box input[type="range"] {
+    width: 100%;
+    accent-color: #eaeaee;
+    cursor: pointer;
+}
+
+.slider-labels {
+    margin-top: 8px;
+    font-size: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #6366f1;
+}
+
+/* Analytical Metrics Displays & Dashboard widgets */
+.status-alert {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.alert-neutral { background: rgba(148, 163, 184, 0.1); color: var(--text-muted); }
+.alert-success { background: rgba(113, 135, 128, 0.15); color: #34d399; }
+.alert-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+
+.analytics-counter {
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.analytics-counter h3 {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.grand-total {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+/* TABLE DATAGRID VIEW INTERFACE */
+.table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+/* New Action Bar on top of Table */
+.table-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.pdf-btn {
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid #6366f1;
+    color: #818cf8;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pdf-btn:hover {
+    background: #6366f1;
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Unique Background Heading Row Rule */
+th {
+    background-color: var(--th-bg);
+    color: var(--text-main);
+    padding: 12px 14px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+}
+
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+/* Highlights item fields which are clicked and turned editable by user */
+td[contenteditable="true"] {
+    background: rgba(99, 102, 241, 0.15);
+    outline: 1px solid #6366f1;
+    border-radius: 4px;
+}
+
+.timestamp-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+}
+
+.edit-action-btn {
+    background: transparent;
+    border: 1px solid #5254b1;
+    color: #6366f1;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.edit-action-btn.saving-mode {
+    background: #10b981;
+    color: #fff;
+    border-color: #10b981;
+}
+
+.empty-table-placeholder {
+    color: var(--text-muted);
+    text-align: center;
+    font-style: italic;
+    padding: 30px 10px;
+}
+
+/* 1 Line Minimalist Footer Profile Style */
+.app-footer {
+    text-align: center;
+    padding: 20px 10px;
+    border-top: 1px dashed var(--border-color);
+    margin-top: 30px;
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.app-footer p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+/* Visibility Control Classes states overrides mapping triggers */
+.disabled { opacity: 0.25; pointer-events: none; }
+.hidden { display: none !important; }
